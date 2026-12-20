@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>م. محمد الهواري | ملف الأعمال</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <script>tailwind.config={darkMode:'class',theme:{extend:{colors:{obsidian:'#090d16',surface:'#0f1624'}}}};</script>
+  <style>
+    html[lang="ar"] body{font-family:'Cairo',system-ui,sans-serif}
+    html[lang="en"] body{font-family:'Inter',system-ui,sans-serif}
+    .glass{background:rgba(255,255,255,.88);backdrop-filter:blur(12px);border:1px solid rgba(15,23,42,.1)}
+    .dark .glass{background:rgba(15,22,36,.78);border:1px solid rgba(148,163,184,.16)}
+    .grad{background:linear-gradient(135deg,#38bdf8,#6366f1,#10b981);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-obsidian dark:text-slate-100 antialiased">
+
+  <header class="sticky top-0 z-40 border-b border-slate-200 dark:border-slate-800 bg-white/85 dark:bg-obsidian/85 backdrop-blur-lg">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+      <a href="#top" class="flex items-center gap-2 font-bold">
+        <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-500 to-indigo-600 text-white flex items-center justify-center"><i data-lucide="code-2" class="w-5 h-5"></i></span>
+        <span dir="ltr" class="font-mono text-sm sm:text-base">&lt;MohamedElHawary /&gt;</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-slate-600 dark:text-slate-300">
+        <a href="#about" data-i18n="nav_about" class="hover:text-sky-500">نبذة عني</a>
+        <a href="#projects" data-i18n="nav_projects" class="hover:text-sky-500">أعمالي</a>
+        <a href="#contact" data-i18n="nav_contact" class="hover:text-sky-500">تواصل معي</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <button id="langBtn" class="px-3 py-1.5 rounded-lg text-xs font-bold border border-slate-300 dark:border-slate-700 hover:border-sky-500">EN</button>
+        <button id="themeBtn" aria-label="Theme" class="p-2 rounded-lg border border-slate-300 dark:border-slate-700 hover:border-sky-500">
+          <i data-lucide="sun" class="w-4 h-4 text-amber-400 hidden dark:block"></i>
+          <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-6xl mx-auto px-4">
+    <section id="about" class="py-12 md:py-20 grid lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-7 space-y-5">
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border border-emerald-500/30" data-i18n="badge">متاح لمشاريع العمل الحر</span>
+        <p class="text-slate-500 dark:text-slate-400 font-semibold" data-i18n="greet">مرحباً، أنا</p>
+        <h1 class="text-4xl sm:text-5xl font-extrabold grad" data-i18n="name">م. محمد الهواري</h1>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-700 dark:text-slate-200" data-i18n="role">مهندس برمجيات متكامل</h2>
+        <p class="text-slate-600 dark:text-slate-300 leading-relaxed max-w-xl" data-i18n="bio">أبني مواقع ومنصات احترافية متكاملة تشمل مواقع مكاتب المحاماة، المتاجر الإلكترونية، المنصات التعليمية، وتطبيقات الذكاء الاصطناعي.</p>
+        <div class="flex flex-wrap gap-3 pt-2">
+          <a href="#projects" class="px-5 py-3 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 text-white font-bold shadow-lg" data-i18n="cta_work">استعرض أعمالي</a>
+          <a href="#contact" class="px-5 py-3 rounded-xl border border-slate-300 dark:border-slate-700 font-bold hover:border-sky-500" data-i18n="cta_contact">تواصل معي</a>
+        </div>
+      </div>
+      <div class="lg:col-span-5">
+        <div class="glass rounded-2xl p-2 shadow-2xl border border-sky-500/25">
+          <div class="relative aspect-square rounded-xl overflow-hidden bg-slate-900 flex items-center justify-center">
+            <img src="mohamed-elhawary.jpg" alt="Eng. Mohamed El-Hawary" class="w-full h-full object-cover" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
+            <div class="hidden text-center p-6 space-y-2">
+              <div class="w-16 h-16 rounded-2xl bg-sky-500/20 text-sky-400 flex items-center justify-center mx-auto font-bold text-xl">ME</div>
+              <p class="text-xs text-slate-400 font-mono">mohamed-elhawary.jpg</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="py-12 border-t border-slate-200 dark:border-slate-800">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+        <div>
+          <p class="text-xs font-bold text-sky-500 uppercase" data-i18n="work_kicker">معرض الأعمال</p>
+          <h2 class="text-3xl font-extrabold" data-i18n="work_title">مشاريعي المنشورة (8)</h2>
+        </div>
+        <div class="flex flex-wrap gap-2" id="filters"></div>
+      </div>
+      <input id="search" type="text" data-i18n-ph="search_ph" placeholder="ابحث عن مشروع..." class="w-full sm:w-72 mb-6 px-4 py-2 rounded-xl text-sm border border-slate-300 dark:border-slate-700 bg-white dark:bg-surface" />
+      <div id="grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <section id="contact" class="py-14 border-t border-slate-200 dark:border-slate-800 grid lg:grid-cols-12 gap-8">
+      <div class="lg:col-span-5 space-y-4">
+        <p class="text-xs font-bold text-sky-500 uppercase" data-i18n="contact_kicker">تواصل معي</p>
+        <h2 class="text-3xl font-extrabold" data-i18n="contact_title">هل لديك فكرة مشروع؟</h2>
+        <div class="glass rounded-xl p-4 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <p class="text-xs text-slate-500" data-i18n="email_lbl">البريد الإلكتروني</p>
+            <p class="text-sm font-bold truncate font-mono" dir="ltr">mohameddandarawy679@gmail.com</p>
+          </div>
+          <button onclick="copyTxt('mohameddandarawy679@gmail.com')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-200 dark:bg-slate-800 hover:bg-sky-500 hover:text-white" data-i18n="copy">نسخ</button>
+        </div>
+        <div class="glass rounded-xl p-4 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="w-9 h-9 rounded-lg bg-emerald-500/15 text-emerald-500 flex items-center justify-center shrink-0">
+              <img data-icon="whatsapp-icon.png" alt="WhatsApp" class="w-5 h-5 hidden object-contain" />
+              <i data-lucide="message-circle" class="w-5 h-5"></i>
+            </span>
+            <div class="min-w-0">
+              <p class="text-xs text-slate-500" data-i18n="wa_lbl">واتساب</p>
+              <p class="text-sm font-bold font-mono" dir="ltr">+20 109 892 0188</p>
+            </div>
+          </div>
+          <a href="https://wa.me/201098920188" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-500 text-white" data-i18n="chat">محادثة</a>
+        </div>
+        <div class="flex flex-wrap gap-2 pt-2">
+          <a href="https://www.facebook.com/mohamed.el.dandarawy.279694?mibextid=ZbWKwL" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl glass text-sm font-bold hover:border-blue-500">
+            <img data-icon="facebook-icon.png" alt="Facebook" class="w-5 h-5 hidden object-contain" />
+            <i data-lucide="facebook" class="w-4 h-4 text-blue-500"></i>
+            <span>Facebook</span>
+          </a>
+          <a href="https://www.tiktok.com/@engineer.mohammed989" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl glass text-sm font-bold hover:border-sky-500">
+            <img data-icon="tiktok-icon.png" alt="TikTok" class="w-5 h-5 hidden object-contain" />
+            <i data-lucide="music-2" class="w-4 h-4 text-sky-500"></i>
+            <span>TikTok</span>
+          </a>
+        </div>
+      </div>
+      <form id="cForm" class="lg:col-span-7 glass rounded-2xl p-6 space-y-4">
+        <div class="grid sm:grid-cols-2 gap-4">
+          <input id="cName" required data-i18n-ph="f_name" placeholder="الاسم" class="px-4 py-2.5 rounded-xl text-sm border border-slate-300 dark:border-slate-700 bg-white dark:bg-obsidian" />
+          <input id="cSub" required data-i18n-ph="f_sub" placeholder="الموضوع" class="px-4 py-2.5 rounded-xl text-sm border border-slate-300 dark:border-slate-700 bg-white dark:bg-obsidian" />
+        </div>
+        <textarea id="cMsg" rows="4" required data-i18n-ph="f_msg" placeholder="اكتب رسالتك..." class="w-full px-4 py-2.5 rounded-xl text-sm border border-slate-300 dark:border-slate-700 bg-white dark:bg-obsidian"></textarea>
+        <button type="submit" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold">
+          <img data-icon="whatsapp-icon.png" alt="WhatsApp" class="w-4 h-4 hidden object-contain" />
+          <i data-lucide="message-circle" class="w-4 h-4"></i>
+          <span data-i18n="f_send">إرسال عبر واتساب</span>
+        </button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-200 dark:border-slate-800 py-6 text-center text-sm text-slate-500">
+    <p id="foot">© 2026 م. محمد الهواري — جميع الحقوق محفوظة</p>
+  </footer>
+
+  <a href="https://wa.me/201098920188" target="_blank" rel="noopener noreferrer" class="fixed bottom-5 end-5 z-40 inline-flex items-center gap-2 px-4 py-3 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-sm shadow-2xl">
+    <img data-icon="whatsapp-icon.png" alt="WhatsApp" class="w-5 h-5 hidden object-contain" />
+    <i data-lucide="message-circle" class="w-5 h-5"></i>
+    <span class="hidden sm:inline" data-i18n="wa_lbl">واتساب</span>
+  </a>
+
+  <div id="toast" class="fixed bottom-6 start-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-sm font-bold shadow-xl opacity-0 pointer-events-none transition"></div>
+
+  <script>
+    const PROJECTS=[
+      {cat:'web',img:'radwan-abouhelb-law.jpg',url:'https://radwan-abouhelb-law.vercel.app/',t:{ar:'موقع المحامي رضوان أبوهلب',en:'Radwan Abouhelb Law Website'},d:{ar:'موقع تعريفي لمكتب المحامي رضوان أبوهلب منشور على Vercel.',en:'Live website for Lawyer Radwan Abouhelb hosted on Vercel.'}},
+      {cat:'web',img:'saeed-daghim-lawyer.jpg',url:'https://saeed-daghim-lawyer-pearl.vercel.app/',t:{ar:'موقع المحامي سعيد دغيم',en:'Saeed Daghim Law Website'},d:{ar:'موقع تعريفي لمكتب المحامي سعيد دغيم منشور على Vercel.',en:'Live website for Lawyer Saeed Daghim hosted on Vercel.'}},
+      {cat:'web',img:'learn-kids.jpg',url:'https://learn-kids.vercel.app/',t:{ar:'منصة تعليم الأطفال (Learn Kids)',en:'Learn Kids Platform'},d:{ar:'موقع تعليمي تفاعلي للأطفال منشور على Vercel.',en:'Live interactive educational platform for kids on Vercel.'}},
+      {cat:'web',img:'alsaidi-store.jpg',url:'https://alsaidi-store.vercel.app/',t:{ar:'متجر الصعيدي (Alsaidi Store)',en:'Alsaidi Store'},d:{ar:'متجر إلكتروني منشور ومباشر على Vercel.',en:'Live e-commerce storefront hosted on Vercel.'}},
+      {cat:'web',img:'said-keyboard.jpg',url:'https://said-keyboard.vercel.app/',t:{ar:'لوحة مفاتيح سعيد (Said Keyboard)',en:'Said Keyboard'},d:{ar:'تطبيق ويب تفاعلي منشور على Vercel.',en:'Live interactive web application hosted on Vercel.'}},
+      {cat:'ai',img:'saeidy-ai-v2.jpg',url:'https://saeidy-ai-v2.vercel.app/',t:{ar:'الصعيدي للذكاء الاصطناعي (Saeidy AI v2)',en:'Saeidy AI v2'},d:{ar:'تطبيق ذكاء اصطناعي منشور على Vercel.',en:'Live AI web application hosted on Vercel.'}},
+      {cat:'web',img:'alsaidi-store-ready.jpg',url:'https://alsaidi-store-ready.vercel.app/',t:{ar:'متجر الصعيدي الجاهز (Store Ready)',en:'Alsaidi Store Ready'},d:{ar:'نسخة متجر إلكتروني جاهزة للإطلاق على Vercel.',en:'Ready-to-launch e-commerce store hosted on Vercel.'}},
+      {cat:'web',img:'feraoun-tech.jpg',url:'https://feraoun-tech.vercel.app/',t:{ar:'فرعون تك (Feraoun Tech)',en:'Feraoun Tech'},d:{ar:'موقع تقني منشور ومباشر على Vercel.',en:'Live technology website hosted on Vercel.'}}
+    ];
+    const T={
+      ar:{nav_about:'نبذة عني',nav_projects:'أعمالي',nav_contact:'تواصل معي',badge:'متاح لمشاريع العمل الحر',greet:'مرحباً، أنا',name:'م. محمد الهواري',role:'مهندس برمجيات متكامل',bio:'أبني مواقع ومنصات احترافية متكاملة تشمل مواقع مكاتب المحاماة، المتاجر الإلكترونية، المنصات التعليمية، وتطبيقات الذكاء الاصطناعي.',cta_work:'استعرض أعمالي',cta_contact:'تواصل معي',work_kicker:'معرض الأعمال',work_title:'مشاريعي المنشورة (8)',search_ph:'ابحث عن مشروع...',all:'الكل',web:'مواقع ومتاجر',ai:'ذكاء اصطناعي',visit:'زيارة الموقع',contact_kicker:'تواصل معي',contact_title:'هل لديك فكرة مشروع؟',email_lbl:'البريد الإلكتروني',wa_lbl:'واتساب',copy:'نسخ',chat:'محادثة',f_name:'الاسم',f_sub:'الموضوع',f_msg:'اكتب رسالتك...',f_send:'إرسال عبر واتساب',copied:'تم النسخ!',foot:'© 2026 م. محمد الهواري — جميع الحقوق محفوظة',title:'م. محمد الهواري | ملف الأعمال'},
+      en:{nav_about:'About',nav_projects:'Projects',nav_contact:'Contact',badge:'Available for freelance work',greet:'Hello, I am',name:'Eng. Mohamed El-Hawary',role:'Full-Stack Software Engineer',bio:'I build professional websites and platforms including law firm sites, e-commerce stores, educational platforms, and AI apps.',cta_work:'Explore Projects',cta_contact:'Contact Me',work_kicker:'Portfolio',work_title:'Live Projects (8)',search_ph:'Search projects...',all:'All',web:'Websites & Stores',ai:'AI',visit:'Live Site',contact_kicker:'Contact',contact_title:'Have a project in mind?',email_lbl:'Email Address',wa_lbl:'WhatsApp',copy:'Copy',chat:'Chat',f_name:'Your Name',f_sub:'Subject',f_msg:'Write your message...',f_send:'Send via WhatsApp',copied:'Copied!',foot:'© 2026 Eng. Mohamed El-Hawary — All rights reserved',title:'Eng. Mohamed El-Hawary | Portfolio'}
+    };
+    let lang='ar',cat='all',q='';
+    const toast=m=>{const e=document.getElementById('toast');e.textContent=m;e.classList.remove('opacity-0');setTimeout(()=>e.classList.add('opacity-0'),2000)};
+    const copyTxt=s=>{navigator.clipboard?navigator.clipboard.writeText(s).then(()=>toast(T[lang].copied)):toast(s)};
+    function render(){
+      const h=document.documentElement;h.lang=lang;h.dir=lang==='ar'?'rtl':'ltr';
+      document.title=T[lang].title;
+      document.getElementById('langBtn').textContent=lang==='ar'?'EN':'عربي';
+      document.getElementById('foot').textContent=T[lang].foot;
+      document.querySelectorAll('[data-i18n]').forEach(e=>e.textContent=T[lang][e.dataset.i18n]);
+      document.querySelectorAll('[data-i18n-ph]').forEach(e=>e.placeholder=T[lang][e.dataset.i18nPh]);
+      document.getElementById('filters').innerHTML=['all','web','ai'].map(k=>`<button onclick="cat='${k}';render()" class="px-3.5 py-1.5 rounded-xl text-xs font-bold border ${cat===k?'bg-sky-500 text-white border-sky-500':'border-slate-300 dark:border-slate-700'}">${T[lang][k]}</button>`).join('');
+      const list=PROJECTS.filter(p=>(cat==='all'||p.cat===cat)&&(!q||(p.t.ar+p.t.en+p.d.ar+p.d.en).toLowerCase().includes(q)));
+      document.getElementById('grid').innerHTML=list.map(p=>`
+        <article class="glass rounded-2xl overflow-hidden flex flex-col">
+          <div class="relative aspect-[4/3] bg-gradient-to-br from-slate-900 to-indigo-950 flex items-center justify-center p-4">
+            <img src="${p.img}" alt="${p.t[lang]}" class="w-full h-full object-cover absolute inset-0" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
+            <div class="hidden text-center space-y-1 z-0"><p class="text-white font-bold text-sm">${p.t[lang]}</p><p class="text-amber-300 text-[11px] font-mono" dir="ltr">${p.img}</p></div>
+            <span class="absolute bottom-3 end-3 px-2 py-0.5 rounded bg-emerald-500 text-slate-950 text-[10px] font-bold">LIVE</span>
+          </div>
+          <div class="p-5 flex-1 flex flex-col gap-2">
+            <h3 class="font-bold text-lg">${p.t[lang]}</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 flex-1">${p.d[lang]}</p>
+            <a href="${p.url}" target="_blank" rel="noopener noreferrer" class="mt-2 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-600 text-white text-center text-sm font-bold">${T[lang].visit}</a>
+          </div>
+        </article>`).join('');
+      if(window.lucide)lucide.createIcons();
+    }
+    document.getElementById('langBtn').onclick=()=>{lang=lang==='ar'?'en':'ar';render()};
+    document.getElementById('themeBtn').onclick=()=>document.documentElement.classList.toggle('dark');
+    document.getElementById('search').oninput=e=>{q=e.target.value.trim().toLowerCase();render()};
+    document.getElementById('cForm').onsubmit=e=>{
+      e.preventDefault();
+      const txt=encodeURIComponent(`${document.getElementById('cName').value}\n${document.getElementById('cSub').value}\n${document.getElementById('cMsg').value}`);
+      window.open(`https://wa.me/201098920188?text=${txt}`,'_blank','noopener,noreferrer');
+    };
+    document.querySelectorAll('img[data-icon]').forEach(img=>{
+      const test=new Image();
+      test.onload=()=>{img.src=img.dataset.icon;img.classList.remove('hidden');if(img.nextElementSibling)img.nextElementSibling.classList.add('hidden')};
+      test.src=img.dataset.icon;
+    });
+    render();
+  </script>
+</body>
+</html>
