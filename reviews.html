@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>التقييمات | م. محمد الهواري</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <script>tailwind.config={darkMode:'class',theme:{extend:{colors:{obsidian:'#090d16',surface:'#0f1624'}}}};</script>
+  <style>
+    html[lang="ar"] body{font-family:'Cairo',system-ui,sans-serif}
+    html[lang="en"] body{font-family:'Inter',system-ui,sans-serif}
+    .glass{background:rgba(255,255,255,.88);backdrop-filter:blur(12px);border:1px solid rgba(15,23,42,.1)}
+    .dark .glass{background:rgba(15,22,36,.78);border:1px solid rgba(148,163,184,.16)}
+    .star-btn{transition:transform .15s ease}
+    .star-btn:hover{transform:scale(1.15)}
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-obsidian dark:text-slate-100 min-h-screen antialiased">
+  <header class="sticky top-0 z-40 border-b border-slate-200 dark:border-slate-800 bg-white/85 dark:bg-obsidian/85 backdrop-blur-lg">
+    <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-4">
+        <a href="index.html" class="flex items-center gap-2 font-bold text-sm sm:text-base hover:text-sky-500 transition">
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          <span data-i18n="back">العودة للموقع</span>
+        </a>
+        <a href="book.html" class="text-xs sm:text-sm font-semibold text-emerald-500 hover:text-emerald-400 transition" data-i18n="nav_book">احجز مشروعك</a>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="langBtn" class="px-3 py-1.5 rounded-lg text-xs font-bold border border-slate-300 dark:border-slate-700 hover:border-sky-500">EN</button>
+        <button id="themeBtn" aria-label="Theme" class="p-2 rounded-lg border border-slate-300 dark:border-slate-700 hover:border-sky-500">
+          <i data-lucide="sun" class="w-4 h-4 text-amber-400 hidden dark:block"></i>
+          <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-10 space-y-10">
+    <section class="text-center space-y-3">
+      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-500/15 text-amber-500 dark:text-amber-300 border border-amber-500/30" data-i18n="kicker">آراء العملاء</span>
+      <h1 class="text-3xl sm:text-4xl font-extrabold" data-i18n="heading">تقييمات عملاء م. محمد الهواري</h1>
+      <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-xl mx-auto" data-i18n="sub">شاركنا رأيك وتجربتك في الشغل معانا — تقييمك بيساعد غيرك ويطوّر شغلنا.</p>
+      <div id="summaryBar" class="inline-flex items-center gap-3 px-5 py-2.5 rounded-2xl glass mt-2">
+        <span class="text-amber-400 text-xl font-extrabold" id="avgScore">—</span>
+        <span class="text-xs sm:text-sm text-slate-500 dark:text-slate-300" id="totalCount">0 تقييم</span>
+      </div>
+    </section>
+
+    <section class="glass rounded-3xl p-6 sm:p-8 max-w-2xl mx-auto space-y-5">
+      <h2 class="text-xl font-bold" data-i18n="form_title">أضف تقييمك</h2>
+      <form id="reviewForm" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold mb-2" data-i18n="rate_lbl">التقييم بالنجوم</label>
+          <div id="stars" class="flex items-center gap-1.5" dir="ltr"></div>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-3">
+          <input id="rName" required data-i18n-ph="name_ph" placeholder="اسمك" class="px-4 py-2.5 rounded-xl text-sm border border-slate-300 dark:border-slate-700 bg-white dark:bg-obsidian" />
+          <input id="rProject" data-i18n-ph="proj_ph" placeholder="اسم المشروع (اختياري)" class="px-4 py-2.5 rounded-xl text-sm border border-slate-300 dark:border-slate-700 bg-white dark:bg-obsidian" />
+        </div>
+        <textarea id="rComment" rows="3" required data-i18n-ph="msg_ph" placeholder="اكتب رأيك بصراحة..." class="w-full px-4 py-2.5 rounded-xl text-sm border border-slate-300 dark:border-slate-700 bg-white dark:bg-obsidian"></textarea>
+        <button type="submit" id="submitBtn" class="px-6 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-sm transition" data-i18n="submit">إرسال التقييم</button>
+        <p id="formMsg" class="text-xs font-semibold"></p>
+      </form>
+    </section>
+
+    <section class="space-y-4">
+      <h2 class="text-2xl font-extrabold" data-i18n="list_title">آراء العملاء السابقة</h2>
+      <div id="reviewsGrid" class="grid sm:grid-cols-2 gap-4"></div>
+      <p id="emptyMsg" class="hidden text-center text-sm text-slate-500 py-8" data-i18n="empty">لا توجد تقييمات حتى الآن — كن أول من يضيف تقييمه!</p>
+    </section>
+  </main>
+
+  <script>
+    const SUPABASE_URL = 'https://mlvkwkqcuktodbaaocor.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_wEJuLvWK47sPSyewRd3lPw_Lu2Jji--';
+    const sb = (SUPABASE_ANON_KEY !== 'YOUR_SUPABASE_ANON_KEY' && window.supabase)
+      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+      : null;
+
+    const T = {
+      ar: { back:'العودة للموقع', nav_book:'احجز مشروعك', kicker:'آراء العملاء', heading:'تقييمات عملاء م. محمد الهواري', sub:'شاركنا رأيك وتجربتك في الشغل معانا — تقييمك بيساعد غيرك ويطوّر شغلنا.', form_title:'أضف تقييمك', rate_lbl:'التقييم بالنجوم', name_ph:'اسمك', proj_ph:'اسم المشروع (اختياري)', msg_ph:'اكتب رأيك بصراحة...', submit:'إرسال التقييم', list_title:'آراء العملاء السابقة', empty:'لا توجد تقييمات حتى الآن — كن أول من يضيف تقييمه!', sent:'شكراً لك! تم إضافة تقييمك بنجاح.', need_key:'ملاحظة: أضف مفتاح SUPABASE_ANON_KEY داخل ملف reviews.html لتفعيل الحفظ الأونلاين.', count:n=>`${n} تقييم`, title:'التقييمات | م. محمد الهواري' },
+      en: { back:'Back to Portfolio', nav_book:'Book Project', kicker:'Client Reviews', heading:'Eng. Mohamed El-Hawary — Client Reviews', sub:'Share your experience working together — your feedback helps others and improves our work.', form_title:'Leave a Review', rate_lbl:'Star Rating', name_ph:'Your Name', proj_ph:'Project Name (Optional)', msg_ph:'Write your honest review...', submit:'Submit Review', list_title:'Published Reviews', empty:'No reviews yet — be the first to leave one!', sent:'Thank you! Your review has been published.', need_key:'Note: Add SUPABASE_ANON_KEY inside reviews.html to enable live database saving.', count:n=>`${n} review${n===1?'':'s'}`, title:'Reviews | Eng. Mohamed El-Hawary' }
+    };
+
+    let lang = 'ar';
+    let rating = 5;
+    let localReviews = [];
+
+    function renderStars() {
+      document.getElementById('stars').innerHTML = [1,2,3,4,5].map(n =>
+        `<button type="button" onclick="rating=${n};renderStars()" class="star-btn text-2xl ${n<=rating?'text-amber-400':'text-slate-400 dark:text-slate-600'}">★</button>`
+      ).join('');
+    }
+
+    function applyLang() {
+      const h = document.documentElement;
+      h.lang = lang; h.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      document.title = T[lang].title;
+      document.getElementById('langBtn').textContent = lang === 'ar' ? 'EN' : 'عربي';
+      document.querySelectorAll('[data-i18n]').forEach(e => e.textContent = T[lang][e.dataset.i18n]);
+      document.querySelectorAll('[data-i18n-ph]').forEach(e => e.placeholder = T[lang][e.dataset.i18nPh]);
+      renderList(localReviews);
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function esc(s) { return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+    function renderList(rows) {
+      localReviews = rows || [];
+      const grid = document.getElementById('reviewsGrid');
+      const empty = document.getElementById('emptyMsg');
+      document.getElementById('totalCount').textContent = T[lang].count(localReviews.length);
+      if (!localReviews.length) {
+        document.getElementById('avgScore').textContent = '★ —';
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+      const avg = (localReviews.reduce((a,r)=>a+Number(r.rating||5),0) / localReviews.length).toFixed(1);
+      document.getElementById('avgScore').textContent = `★ ${avg} / 5`;
+      grid.innerHTML = localReviews.map(r => `
+        <article class="glass rounded-2xl p-5 space-y-2.5">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <h3 class="font-bold text-base">${esc(r.name)}</h3>
+              ${r.project ? `<p class="text-xs text-sky-500 font-semibold">${esc(r.project)}</p>` : ''}
+            </div>
+            <span class="text-amber-400 text-sm whitespace-nowrap" dir="ltr">${'★'.repeat(Math.max(1,Math.min(5,Number(r.rating)||5)))}${'☆'.repeat(5-Math.max(1,Math.min(5,Number(r.rating)||5)))}</span>
+          </div>
+          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${esc(r.comment)}</p>
+        </article>
+      `).join('');
+    }
+
+    async function loadReviews() {
+      if (!sb) {
+        document.getElementById('formMsg').className = 'text-xs font-semibold text-amber-400';
+        document.getElementById('formMsg').textContent = T[lang].need_key;
+        renderList([]);
+        return;
+      }
+      const { data } = await sb.from('reviews').select('*').order('created_at', { ascending: false });
+      renderList(data || []);
+    }
+
+    document.getElementById('reviewForm').onsubmit = async (e) => {
+      e.preventDefault();
+      const row = {
+        name: document.getElementById('rName').value.trim(),
+        project: document.getElementById('rProject').value.trim(),
+        comment: document.getElementById('rComment').value.trim(),
+        rating
+      };
+      const msg = document.getElementById('formMsg');
+      if (!sb) {
+        localReviews.unshift(row);
+        renderList(localReviews);
+        e.target.reset(); rating = 5; renderStars();
+        msg.className = 'text-xs font-semibold text-emerald-400';
+        msg.textContent = T[lang].sent;
+        return;
+      }
+      const { error } = await sb.from('reviews').insert(row);
+      if (error) {
+        msg.className = 'text-xs font-semibold text-rose-400';
+        msg.textContent = error.message;
+        return;
+      }
+      e.target.reset(); rating = 5; renderStars();
+      msg.className = 'text-xs font-semibold text-emerald-400';
+      msg.textContent = T[lang].sent;
+      loadReviews();
+    };
+
+    document.getElementById('langBtn').onclick = () => { lang = lang === 'ar' ? 'en' : 'ar'; applyLang(); };
+    document.getElementById('themeBtn').onclick = () => document.documentElement.classList.toggle('dark');
+
+    renderStars();
+    applyLang();
+    loadReviews();
+  </script>
+</body>
+</html>
