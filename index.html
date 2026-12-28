@@ -6,6 +6,7 @@
   <title>م. محمد الهواري | ملف الأعمال</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <script>tailwind.config={darkMode:'class',theme:{extend:{colors:{obsidian:'#090d16',surface:'#0f1624'}}}};</script>
   <style>
@@ -26,7 +27,10 @@
       </a>
       <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-slate-600 dark:text-slate-300">
         <a href="#about" data-i18n="nav_about" class="hover:text-sky-500">نبذة عني</a>
+        <a href="#coming-soon" data-i18n="nav_soon" class="hover:text-amber-400">قريباً</a>
         <a href="#projects" data-i18n="nav_projects" class="hover:text-sky-500">أعمالي</a>
+        <a href="reviews.html" data-i18n="nav_reviews" class="hover:text-amber-400">التقييمات</a>
+        <a href="book.html" data-i18n="nav_book" class="hover:text-emerald-400">احجز مشروعك</a>
         <a href="#contact" data-i18n="nav_contact" class="hover:text-sky-500">تواصل معي</a>
       </nav>
       <div class="flex items-center gap-2">
@@ -49,6 +53,7 @@
         <p class="text-slate-600 dark:text-slate-300 leading-relaxed max-w-xl" data-i18n="bio">أبني مواقع ومنصات احترافية متكاملة تشمل مواقع مكاتب المحاماة، المتاجر الإلكترونية، المنصات التعليمية، وتطبيقات الذكاء الاصطناعي.</p>
         <div class="flex flex-wrap gap-3 pt-2">
           <a href="#projects" class="px-5 py-3 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 text-white font-bold shadow-lg" data-i18n="cta_work">استعرض أعمالي</a>
+          <a href="book.html" class="px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold shadow-lg" data-i18n="cta_book">احجز مشروعك</a>
           <a href="#contact" class="px-5 py-3 rounded-xl border border-slate-300 dark:border-slate-700 font-bold hover:border-sky-500" data-i18n="cta_contact">تواصل معي</a>
         </div>
       </div>
@@ -65,11 +70,36 @@
       </div>
     </section>
 
+    <section id="coming-soon" class="py-12 border-t border-slate-200 dark:border-slate-800">
+      <div class="glass rounded-3xl overflow-hidden border border-amber-500/30 shadow-2xl shadow-amber-500/10">
+        <div class="grid lg:grid-cols-12 gap-0 items-center">
+          <div class="lg:col-span-7 bg-black">
+            <video src="moalemeen-eldaery.mp4" controls playsinline preload="metadata" class="w-full aspect-video object-contain bg-black"></video>
+          </div>
+          <div class="lg:col-span-5 p-6 sm:p-8 space-y-4">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-500/15 text-amber-500 dark:text-amber-300 border border-amber-500/35" data-i18n="game_badge">قريباً على جوجل بلاي • قيد التطوير</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold" data-i18n="game_title">معلمين الدائري</h2>
+            <p class="text-xs font-semibold text-sky-500 dark:text-sky-400" data-i18n="game_credit">لعبة محاكاة مصرية • تنفيذ وتصميم م. محمد الهواري و م. محمود</p>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="game_desc">عيش تجربة سائق النقل على الطريق الدائري، شبرا الخيمة، مدينة السلام، ووسط البلد. ابدأ بشاحنة بسيطة، استلم عقود الشحن، احسب الوقود والصيانة، طوّر عربيتك وكبر شغلك من ملف المعلم.</p>
+            <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700 dark:text-slate-200">
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span><span data-i18n="game_f1">خريطة القاهرة الكبرى والطريق الدائري بمسمياتنا الحقيقية</span></li>
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span><span data-i18n="game_f2">نظام عقود، تقييم بعد كل توصيلة، وكراج لتعديل الشاحنة</span></li>
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span><span data-i18n="game_f3">منظور قيادة من جوه الكابينة مع مرايات وصوت الموتور</span></li>
+            </ul>
+            <a href="https://wa.me/201098920188?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%85%D9%87%D9%86%D8%AF%D8%B3%20%D9%85%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AA%D8%A7%D8%A8%D8%B9%20%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1%20%D9%84%D8%B9%D8%A8%D8%A9%20%D9%85%D8%B9%D9%84%D9%85%D9%8A%D9%86%20%D8%A7%D9%84%D8%AF%D8%A7%D8%A6%D8%B1%D9%8A" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-sm transition">
+              <i data-lucide="bell" class="w-4 h-4"></i>
+              <span data-i18n="game_cta">تابع أخبار اللعبة</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="projects" class="py-12 border-t border-slate-200 dark:border-slate-800">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
         <div>
           <p class="text-xs font-bold text-sky-500 uppercase" data-i18n="work_kicker">معرض الأعمال</p>
-          <h2 class="text-3xl font-extrabold" data-i18n="work_title">مشاريعي المنشورة (8)</h2>
+          <h2 class="text-3xl font-extrabold" data-i18n="work_title">مشاريعي المنشورة (9)</h2>
         </div>
         <div class="flex flex-wrap gap-2" id="filters"></div>
       </div>
@@ -91,7 +121,7 @@
         <div class="glass rounded-xl p-4 flex items-center justify-between gap-2">
           <div class="flex items-center gap-3 min-w-0">
             <span class="w-9 h-9 rounded-lg bg-emerald-500/15 text-emerald-500 flex items-center justify-center shrink-0">
-              <img data-icon="whatsapp-icon.png" alt="WhatsApp" class="w-5 h-5 hidden object-contain" />
+              <img data-icon="whatsapp-icon.png" alt="WhatsApp" class="w-full h-full hidden object-cover object-top rounded-lg" />
               <i data-lucide="message-circle" class="w-5 h-5"></i>
             </span>
             <div class="min-w-0">
@@ -103,12 +133,12 @@
         </div>
         <div class="flex flex-wrap gap-2 pt-2">
           <a href="https://www.facebook.com/mohamed.el.dandarawy.279694?mibextid=ZbWKwL" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl glass text-sm font-bold hover:border-blue-500">
-            <img data-icon="facebook-icon.png" alt="Facebook" class="w-5 h-5 hidden object-contain" />
+            <img data-icon="facebook-icon.png" alt="Facebook" class="w-7 h-7 hidden object-cover object-top rounded-full ring-1 ring-blue-500/60" />
             <i data-lucide="facebook" class="w-4 h-4 text-blue-500"></i>
             <span>Facebook</span>
           </a>
           <a href="https://www.tiktok.com/@engineer.mohammed989" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl glass text-sm font-bold hover:border-sky-500">
-            <img data-icon="tiktok-icon.png" alt="TikTok" class="w-5 h-5 hidden object-contain" />
+            <img data-icon="tiktok-icon.png" alt="TikTok" class="w-7 h-7 hidden object-cover object-top rounded-full ring-1 ring-sky-500/60" />
             <i data-lucide="music-2" class="w-4 h-4 text-sky-500"></i>
             <span>TikTok</span>
           </a>
@@ -121,7 +151,7 @@
         </div>
         <textarea id="cMsg" rows="4" required data-i18n-ph="f_msg" placeholder="اكتب رسالتك..." class="w-full px-4 py-2.5 rounded-xl text-sm border border-slate-300 dark:border-slate-700 bg-white dark:bg-obsidian"></textarea>
         <button type="submit" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold">
-          <img data-icon="whatsapp-icon.png" alt="WhatsApp" class="w-4 h-4 hidden object-contain" />
+          <img data-icon="whatsapp-icon.png" alt="WhatsApp" class="w-5 h-5 hidden object-cover object-top rounded-full ring-1 ring-white/70" />
           <i data-lucide="message-circle" class="w-4 h-4"></i>
           <span data-i18n="f_send">إرسال عبر واتساب</span>
         </button>
@@ -129,12 +159,13 @@
     </section>
   </main>
 
-  <footer class="border-t border-slate-200 dark:border-slate-800 py-6 text-center text-sm text-slate-500">
+  <footer class="border-t border-slate-200 dark:border-slate-800 py-6 text-center text-sm text-slate-500 space-y-2">
     <p id="foot">© 2026 م. محمد الهواري — جميع الحقوق محفوظة</p>
+    <p><a href="admin.html" class="text-xs text-slate-400 hover:text-sky-400 transition" data-i18n="admin_link">لوحة التحكم</a></p>
   </footer>
 
-  <a href="https://wa.me/201098920188" target="_blank" rel="noopener noreferrer" class="fixed bottom-5 end-5 z-40 inline-flex items-center gap-2 px-4 py-3 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-sm shadow-2xl">
-    <img data-icon="whatsapp-icon.png" alt="WhatsApp" class="w-5 h-5 hidden object-contain" />
+  <a href="https://wa.me/201098920188" target="_blank" rel="noopener noreferrer" class="fixed bottom-5 end-5 z-40 inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-sm shadow-2xl">
+    <img data-icon="whatsapp-icon.png" alt="WhatsApp" class="w-7 h-7 hidden object-cover object-top rounded-full ring-2 ring-white/70" />
     <i data-lucide="message-circle" class="w-5 h-5"></i>
     <span class="hidden sm:inline" data-i18n="wa_lbl">واتساب</span>
   </a>
@@ -142,19 +173,24 @@
   <div id="toast" class="fixed bottom-6 start-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-sm font-bold shadow-xl opacity-0 pointer-events-none transition"></div>
 
   <script>
+    // Optional: Add your Supabase credentials here to load projects live from database
+    const SUPABASE_URL = 'https://mlvkwkqcuktodbaaocor.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_wEJuLvWK47sPSyewRd3lPw_Lu2Jji--';
+
     const PROJECTS=[
       {cat:'web',img:'radwan-abouhelb-law.jpg',url:'https://radwan-abouhelb-law.vercel.app/',t:{ar:'موقع المحامي رضوان أبوهلب',en:'Radwan Abouhelb Law Website'},d:{ar:'موقع تعريفي لمكتب المحامي رضوان أبوهلب منشور على Vercel.',en:'Live website for Lawyer Radwan Abouhelb hosted on Vercel.'}},
       {cat:'web',img:'saeed-daghim-lawyer.jpg',url:'https://saeed-daghim-lawyer-pearl.vercel.app/',t:{ar:'موقع المحامي سعيد دغيم',en:'Saeed Daghim Law Website'},d:{ar:'موقع تعريفي لمكتب المحامي سعيد دغيم منشور على Vercel.',en:'Live website for Lawyer Saeed Daghim hosted on Vercel.'}},
       {cat:'web',img:'learn-kids.jpg',url:'https://learn-kids.vercel.app/',t:{ar:'منصة تعليم الأطفال (Learn Kids)',en:'Learn Kids Platform'},d:{ar:'موقع تعليمي تفاعلي للأطفال منشور على Vercel.',en:'Live interactive educational platform for kids on Vercel.'}},
       {cat:'web',img:'alsaidi-store.jpg',url:'https://alsaidi-store.vercel.app/',t:{ar:'متجر الصعيدي (Alsaidi Store)',en:'Alsaidi Store'},d:{ar:'متجر إلكتروني منشور ومباشر على Vercel.',en:'Live e-commerce storefront hosted on Vercel.'}},
-      {cat:'web',img:'said-keyboard.jpg',url:'https://said-keyboard.vercel.app/',t:{ar:'لوحة مفاتيح سعيد (Said Keyboard)',en:'Said Keyboard'},d:{ar:'تطبيق ويب تفاعلي منشور على Vercel.',en:'Live interactive web application hosted on Vercel.'}},
       {cat:'ai',img:'saeidy-ai-v2.jpg',url:'https://saeidy-ai-v2.vercel.app/',t:{ar:'الصعيدي للذكاء الاصطناعي (Saeidy AI v2)',en:'Saeidy AI v2'},d:{ar:'تطبيق ذكاء اصطناعي منشور على Vercel.',en:'Live AI web application hosted on Vercel.'}},
       {cat:'web',img:'alsaidi-store-ready.jpg',url:'https://alsaidi-store-ready.vercel.app/',t:{ar:'متجر الصعيدي الجاهز (Store Ready)',en:'Alsaidi Store Ready'},d:{ar:'نسخة متجر إلكتروني جاهزة للإطلاق على Vercel.',en:'Ready-to-launch e-commerce store hosted on Vercel.'}},
-      {cat:'web',img:'feraoun-tech.jpg',url:'https://feraoun-tech.vercel.app/',t:{ar:'فرعون تك (Feraoun Tech)',en:'Feraoun Tech'},d:{ar:'موقع تقني منشور ومباشر على Vercel.',en:'Live technology website hosted on Vercel.'}}
+      {cat:'web',img:'feraoun-tech.jpg',url:'https://feraoun-tech.vercel.app/',t:{ar:'فرعون تك (Feraoun Tech)',en:'Feraoun Tech'},d:{ar:'موقع تقني منشور ومباشر على Vercel.',en:'Live technology website hosted on Vercel.'}},
+      {cat:'web',img:'makanak-pro.jpg',url:'https://mohameddandarawy679-png.github.io/makanak-pro/',t:{ar:'مطعم مكانك (Makanak Pro)',en:'Makanak Restaurant (Makanak Pro)'},d:{ar:'موقع مطعم أكل بيتي ومشويات مصرية مع سلة وطلب مباشر، منشور على GitHub Pages.',en:'Live Egyptian restaurant & food ordering website hosted on GitHub Pages.'}},
+      {cat:'web',img:'lumina-store.jpg',url:'https://lumina-store-nine.vercel.app/',t:{ar:'متجر لومينا (Lumina Store)',en:'Lumina Store'},d:{ar:'متجر إلكتروني منشور ومباشر على Vercel.',en:'Live e-commerce storefront hosted on Vercel.'}}
     ];
     const T={
-      ar:{nav_about:'نبذة عني',nav_projects:'أعمالي',nav_contact:'تواصل معي',badge:'متاح لمشاريع العمل الحر',greet:'مرحباً، أنا',name:'م. محمد الهواري',role:'مهندس برمجيات متكامل',bio:'أبني مواقع ومنصات احترافية متكاملة تشمل مواقع مكاتب المحاماة، المتاجر الإلكترونية، المنصات التعليمية، وتطبيقات الذكاء الاصطناعي.',cta_work:'استعرض أعمالي',cta_contact:'تواصل معي',work_kicker:'معرض الأعمال',work_title:'مشاريعي المنشورة (8)',search_ph:'ابحث عن مشروع...',all:'الكل',web:'مواقع ومتاجر',ai:'ذكاء اصطناعي',visit:'زيارة الموقع',contact_kicker:'تواصل معي',contact_title:'هل لديك فكرة مشروع؟',email_lbl:'البريد الإلكتروني',wa_lbl:'واتساب',copy:'نسخ',chat:'محادثة',f_name:'الاسم',f_sub:'الموضوع',f_msg:'اكتب رسالتك...',f_send:'إرسال عبر واتساب',copied:'تم النسخ!',foot:'© 2026 م. محمد الهواري — جميع الحقوق محفوظة',title:'م. محمد الهواري | ملف الأعمال'},
-      en:{nav_about:'About',nav_projects:'Projects',nav_contact:'Contact',badge:'Available for freelance work',greet:'Hello, I am',name:'Eng. Mohamed El-Hawary',role:'Full-Stack Software Engineer',bio:'I build professional websites and platforms including law firm sites, e-commerce stores, educational platforms, and AI apps.',cta_work:'Explore Projects',cta_contact:'Contact Me',work_kicker:'Portfolio',work_title:'Live Projects (8)',search_ph:'Search projects...',all:'All',web:'Websites & Stores',ai:'AI',visit:'Live Site',contact_kicker:'Contact',contact_title:'Have a project in mind?',email_lbl:'Email Address',wa_lbl:'WhatsApp',copy:'Copy',chat:'Chat',f_name:'Your Name',f_sub:'Subject',f_msg:'Write your message...',f_send:'Send via WhatsApp',copied:'Copied!',foot:'© 2026 Eng. Mohamed El-Hawary — All rights reserved',title:'Eng. Mohamed El-Hawary | Portfolio'}
+      ar:{nav_about:'نبذة عني',nav_soon:'قريباً',game_badge:'قريباً على جوجل بلاي • قيد التطوير',game_title:'معلمين الدائري',game_credit:'لعبة محاكاة مصرية • تنفيذ وتصميم م. محمد الهواري و م. محمود',game_desc:'عيش تجربة سائق النقل على الطريق الدائري، شبرا الخيمة، مدينة السلام، ووسط البلد. ابدأ بشاحنة بسيطة، استلم عقود الشحن، احسب الوقود والصيانة، طوّر عربيتك وكبر شغلك من ملف المعلم.',game_f1:'خريطة القاهرة الكبرى والطريق الدائري بمسمياتنا الحقيقية',game_f2:'نظام عقود، تقييم بعد كل توصيلة، وكراج لتعديل الشاحنة',game_f3:'منظور قيادة من جوه الكابينة مع مرايات وصوت الموتور',game_cta:'تابع أخبار اللعبة',nav_projects:'أعمالي',nav_reviews:'التقييمات',nav_book:'احجز مشروعك',cta_book:'احجز مشروعك',nav_contact:'تواصل معي',badge:'متاح لمشاريع العمل الحر',greet:'مرحباً، أنا',name:'م. محمد الهواري',role:'مهندس برمجيات متكامل',bio:'أبني مواقع ومنصات احترافية متكاملة تشمل مواقع مكاتب المحاماة، المتاجر الإلكترونية، المنصات التعليمية، وتطبيقات الذكاء الاصطناعي.',cta_work:'استعرض أعمالي',cta_contact:'تواصل معي',work_kicker:'معرض الأعمال',work_title:'مشاريعي المنشورة (9)',search_ph:'ابحث عن مشروع...',all:'الكل',web:'مواقع ومتاجر',ai:'ذكاء اصطناعي',game:'ألعاب',visit:'زيارة الموقع',contact_kicker:'تواصل معي',contact_title:'هل لديك فكرة مشروع؟',email_lbl:'البريد الإلكتروني',wa_lbl:'واتساب',copy:'نسخ',chat:'محادثة',f_name:'الاسم',f_sub:'الموضوع',f_msg:'اكتب رسالتك...',f_send:'إرسال عبر واتساب',copied:'تم النسخ!',foot:'© 2026 م. محمد الهواري — جميع الحقوق محفوظة',title:'م. محمد الهواري | ملف الأعمال',admin_link:'لوحة التحكم'},
+      en:{nav_about:'About',nav_soon:'Coming Soon',game_badge:'Coming Soon on Google Play • In Development',game_title:'Moalemeen El-Daery',game_credit:'Egyptian Truck Simulator • By Eng. Mohamed El-Hawary & Eng. Mahmoud',game_desc:'Experience driving trucks on Cairo Ring Road, Shubra El-Kheima, El-Salam City, and Downtown. Start with a humble truck, take cargo contracts, track fuel & maintenance, customize your rig, and grow your business.',game_f1:'Greater Cairo & Ring Road map with real local landmarks',game_f2:'Contracts system, delivery ratings, and truck customization garage',game_f3:'Inside-cabin driving view with live mirrors and engine sound',game_cta:'Follow Game Updates',nav_projects:'Projects',nav_reviews:'Reviews',nav_book:'Book Project',cta_book:'Book a Project',nav_contact:'Contact',badge:'Available for freelance work',greet:'Hello, I am',name:'Eng. Mohamed El-Hawary',role:'Full-Stack Software Engineer',bio:'I build professional websites and platforms including law firm sites, e-commerce stores, educational platforms, and AI apps.',cta_work:'Explore Projects',cta_contact:'Contact Me',work_kicker:'Portfolio',work_title:'Live Projects (9)',search_ph:'Search projects...',all:'All',web:'Websites & Stores',ai:'AI',game:'Games',visit:'Live Site',contact_kicker:'Contact',contact_title:'Have a project in mind?',email_lbl:'Email Address',wa_lbl:'WhatsApp',copy:'Copy',chat:'Chat',f_name:'Your Name',f_sub:'Subject',f_msg:'Write your message...',f_send:'Send via WhatsApp',copied:'Copied!',foot:'© 2026 Eng. Mohamed El-Hawary — All rights reserved',title:'Eng. Mohamed El-Hawary | Portfolio',admin_link:'Admin Panel'}
     };
     let lang='ar',cat='all',q='';
     const toast=m=>{const e=document.getElementById('toast');e.textContent=m;e.classList.remove('opacity-0');setTimeout(()=>e.classList.add('opacity-0'),2000)};
@@ -166,19 +202,22 @@
       document.getElementById('foot').textContent=T[lang].foot;
       document.querySelectorAll('[data-i18n]').forEach(e=>e.textContent=T[lang][e.dataset.i18n]);
       document.querySelectorAll('[data-i18n-ph]').forEach(e=>e.placeholder=T[lang][e.dataset.i18nPh]);
-      document.getElementById('filters').innerHTML=['all','web','ai'].map(k=>`<button onclick="cat='${k}';render()" class="px-3.5 py-1.5 rounded-xl text-xs font-bold border ${cat===k?'bg-sky-500 text-white border-sky-500':'border-slate-300 dark:border-slate-700'}">${T[lang][k]}</button>`).join('');
+      document.getElementById('filters').innerHTML=['all','web','ai','game'].map(k=>`<button onclick="cat='${k}';render()" class="px-3.5 py-1.5 rounded-xl text-xs font-bold border ${cat===k?'bg-sky-500 text-white border-sky-500':'border-slate-300 dark:border-slate-700'}">${T[lang][k]}</button>`).join('');
       const list=PROJECTS.filter(p=>(cat==='all'||p.cat===cat)&&(!q||(p.t.ar+p.t.en+p.d.ar+p.d.en).toLowerCase().includes(q)));
       document.getElementById('grid').innerHTML=list.map(p=>`
         <article class="glass rounded-2xl overflow-hidden flex flex-col">
           <div class="relative aspect-[4/3] bg-gradient-to-br from-slate-900 to-indigo-950 flex items-center justify-center p-4">
-            <img src="${p.img}" alt="${p.t[lang]}" class="w-full h-full object-cover absolute inset-0" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
-            <div class="hidden text-center space-y-1 z-0"><p class="text-white font-bold text-sm">${p.t[lang]}</p><p class="text-amber-300 text-[11px] font-mono" dir="ltr">${p.img}</p></div>
-            <span class="absolute bottom-3 end-3 px-2 py-0.5 rounded bg-emerald-500 text-slate-950 text-[10px] font-bold">LIVE</span>
+            ${(p.media_type==='video'||/\.(mp4|webm|mov)(\?|$)/i.test(p.img||''))
+              ? `<video src="${p.img}" controls playsinline preload="metadata" class="w-full h-full object-contain bg-black absolute inset-0"></video>`
+              : `<img src="${p.img}" alt="${p.t[lang]}" class="w-full h-full object-cover object-top absolute inset-0" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
+                 <div class="hidden text-center space-y-1 z-0"><p class="text-white font-bold text-sm">${p.t[lang]}</p><p class="text-amber-300 text-[11px] font-mono" dir="ltr">${p.img}</p></div>`
+            }
+            ${p.url ? `<span class="absolute bottom-3 end-3 px-2 py-0.5 rounded bg-emerald-500 text-slate-950 text-[10px] font-bold pointer-events-none">LIVE</span>` : ''}
           </div>
           <div class="p-5 flex-1 flex flex-col gap-2">
             <h3 class="font-bold text-lg">${p.t[lang]}</h3>
             <p class="text-sm text-slate-600 dark:text-slate-300 flex-1">${p.d[lang]}</p>
-            <a href="${p.url}" target="_blank" rel="noopener noreferrer" class="mt-2 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-600 text-white text-center text-sm font-bold">${T[lang].visit}</a>
+            ${p.url ? `<a href="${p.url}" target="_blank" rel="noopener noreferrer" class="mt-2 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-600 text-white text-center text-sm font-bold">${T[lang].visit}</a>` : ''}
           </div>
         </article>`).join('');
       if(window.lucide)lucide.createIcons();
@@ -196,6 +235,21 @@
       test.onload=()=>{img.src=img.dataset.icon;img.classList.remove('hidden');if(img.nextElementSibling)img.nextElementSibling.classList.add('hidden')};
       test.src=img.dataset.icon;
     });
+    (async () => {
+      if (SUPABASE_URL.startsWith('http') && window.supabase) {
+        try {
+          const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+          const { data } = await sb.from('projects').select('*').order('sort_order', { ascending: true }).order('created_at', { ascending: false });
+          if (data && data.length) {
+            PROJECTS.length = 0;
+            data.forEach(p => PROJECTS.push({ cat: p.cat, img: p.img, media_type: p.media_type || 'image', url: p.url, t: { ar: p.title_ar, en: p.title_en }, d: { ar: p.desc_ar, en: p.desc_en } }));
+            T.ar.work_title = `مشاريعي المنشورة (${PROJECTS.length})`;
+            T.en.work_title = `Live Projects (${PROJECTS.length})`;
+            render();
+          }
+        } catch (err) {}
+      }
+    })();
     render();
   </script>
 </body>
