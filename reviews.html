@@ -26,6 +26,7 @@
           <i data-lucide="arrow-right" class="w-4 h-4"></i>
           <span data-i18n="back">العودة للموقع</span>
         </a>
+        <a href="projects.html" class="text-xs sm:text-sm font-semibold text-sky-500 hover:text-sky-400 transition" data-i18n="nav_projects">المشاريع</a>
         <a href="book.html" class="text-xs sm:text-sm font-semibold text-emerald-500 hover:text-emerald-400 transition" data-i18n="nav_book">احجز مشروعك</a>
       </div>
       <div class="flex items-center gap-2">
@@ -81,8 +82,8 @@
       : null;
 
     const T = {
-      ar: { back:'العودة للموقع', nav_book:'احجز مشروعك', kicker:'آراء العملاء', heading:'تقييمات عملاء م. محمد الهواري', sub:'شاركنا رأيك وتجربتك في الشغل معانا — تقييمك بيساعد غيرك ويطوّر شغلنا.', form_title:'أضف تقييمك', rate_lbl:'التقييم بالنجوم', name_ph:'اسمك', proj_ph:'اسم المشروع (اختياري)', msg_ph:'اكتب رأيك بصراحة...', submit:'إرسال التقييم', list_title:'آراء العملاء السابقة', empty:'لا توجد تقييمات حتى الآن — كن أول من يضيف تقييمه!', sent:'شكراً لك! تم إضافة تقييمك بنجاح.', need_key:'ملاحظة: أضف مفتاح SUPABASE_ANON_KEY داخل ملف reviews.html لتفعيل الحفظ الأونلاين.', count:n=>`${n} تقييم`, title:'التقييمات | م. محمد الهواري' },
-      en: { back:'Back to Portfolio', nav_book:'Book Project', kicker:'Client Reviews', heading:'Eng. Mohamed El-Hawary — Client Reviews', sub:'Share your experience working together — your feedback helps others and improves our work.', form_title:'Leave a Review', rate_lbl:'Star Rating', name_ph:'Your Name', proj_ph:'Project Name (Optional)', msg_ph:'Write your honest review...', submit:'Submit Review', list_title:'Published Reviews', empty:'No reviews yet — be the first to leave one!', sent:'Thank you! Your review has been published.', need_key:'Note: Add SUPABASE_ANON_KEY inside reviews.html to enable live database saving.', count:n=>`${n} review${n===1?'':'s'}`, title:'Reviews | Eng. Mohamed El-Hawary' }
+      ar: { back:'العودة للموقع', nav_projects:'المشاريع', nav_book:'احجز مشروعك', kicker:'آراء العملاء', heading:'تقييمات عملاء م. محمد الهواري', sub:'شاركنا رأيك وتجربتك في الشغل معانا — تقييمك بيساعد غيرك ويطوّر شغلنا.', form_title:'أضف تقييمك', rate_lbl:'التقييم بالنجوم', name_ph:'اسمك', proj_ph:'اسم المشروع (اختياري)', msg_ph:'اكتب رأيك بصراحة...', submit:'إرسال التقييم', list_title:'آراء العملاء السابقة', empty:'لا توجد تقييمات حتى الآن — كن أول من يضيف تقييمه!', sent:'شكراً لك! تم إضافة تقييمك بنجاح.', need_key:'ملاحظة: أضف مفتاح SUPABASE_ANON_KEY داخل ملف reviews.html لتفعيل الحفظ الأونلاين.', count:n=>`${n} تقييم`, title:'التقييمات | م. محمد الهواري' },
+      en: { back:'Back to Portfolio', nav_projects:'Projects', nav_book:'Book Project', kicker:'Client Reviews', heading:'Eng. Mohamed El-Hawary — Client Reviews', sub:'Share your experience working together — your feedback helps others and improves our work.', form_title:'Leave a Review', rate_lbl:'Star Rating', name_ph:'Your Name', proj_ph:'Project Name (Optional)', msg_ph:'Write your honest review...', submit:'Submit Review', list_title:'Published Reviews', empty:'No reviews yet — be the first to leave one!', sent:'Thank you! Your review has been published.', need_key:'Note: Add SUPABASE_ANON_KEY inside reviews.html to enable live database saving.', count:n=>`${n} review${n===1?'':'s'}`, title:'Reviews | Eng. Mohamed El-Hawary' }
     };
 
     let lang = 'ar';
