@@ -14,7 +14,8 @@
     <div class="flex flex-wrap items-center justify-between gap-3">
       <h1 class="text-2xl font-extrabold text-sky-400">لوحة التحكم — الأعمال والتقييمات والحجوزات</h1>
       <div class="flex gap-2">
-        <a href="index.html" class="px-3 py-1.5 rounded-lg text-sm bg-slate-800 hover:bg-slate-700">الموقع</a>
+        <a href="index.html" class="px-3 py-1.5 rounded-lg text-sm bg-slate-800 hover:bg-slate-700">الرئيسية</a>
+        <a href="projects.html" class="px-3 py-1.5 rounded-lg text-sm bg-sky-500/20 text-sky-300 hover:bg-sky-500/30">المشاريع</a>
         <a href="reviews.html" class="px-3 py-1.5 rounded-lg text-sm bg-amber-500/20 text-amber-300 hover:bg-amber-500/30">التقييمات</a>
         <a href="book.html" class="px-3 py-1.5 rounded-lg text-sm bg-emerald-500/20 text-emerald-300 hover:bg-emerald-500/30">احجز مشروعك</a>
         <button id="logoutBtn" class="hidden px-3 py-1.5 rounded-lg text-sm bg-rose-600 hover:bg-rose-700">خروج</button>
@@ -236,8 +237,9 @@
       }
       const statusLabels = { new:'جديد', contacted:'تم التواصل', in_progress:'قيد التنفيذ', completed:'مكتمل' };
       $('bookingsList').innerHTML = data.map(b => {
-        const waNum = cleanWa(b.phone);
+        const waNum = cleanWa(b.whatsapp || b.phone);
         const dt = b.created_at ? new Date(b.created_at).toLocaleDateString('ar-EG') : '';
+        const meta = [b.age ? `السن: ${esc(b.age)}` : '', b.job ? `الوظيفة: ${esc(b.job)}` : '', b.location ? `المكان: ${esc(b.location)}` : ''].filter(Boolean).join(' • ');
         return `
         <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-2.5">
           <div class="flex justify-between items-start gap-2">
@@ -247,9 +249,10 @@
             </div>
             <span class="text-[11px] text-slate-400">${esc(dt)}</span>
           </div>
-          <p class="text-xs text-slate-300 font-mono" dir="ltr">${esc(b.phone)}${b.email ? ' • ' + esc(b.email) : ''}</p>
+          ${meta ? `<p class="text-[11px] text-sky-300 font-semibold">${meta}</p>` : ''}
+          <p class="text-xs text-slate-300 font-mono" dir="ltr">تواصل: ${esc(b.phone)}${b.whatsapp ? ' | واتساب: ' + esc(b.whatsapp) : ''}${b.email ? ' • ' + esc(b.email) : ''}</p>
           ${(b.budget || b.timeline) ? `<p class="text-[11px] text-slate-400">${b.budget ? 'الميزانية: ' + esc(b.budget) : ''}${b.budget && b.timeline ? ' | ' : ''}${b.timeline ? 'المدة: ' + esc(b.timeline) : ''}</p>` : ''}
-          <p class="text-xs text-slate-200 leading-relaxed">${esc(b.details)}</p>
+          <p class="text-xs text-slate-200 leading-relaxed whitespace-pre-line">${esc(b.details)}</p>
           <div class="flex flex-wrap items-center gap-2 pt-2">
             <select onchange="updateBookingStatus('${b.id}', this.value)" class="px-2.5 py-1 rounded-lg bg-slate-950 border border-slate-700 text-xs">
               ${Object.entries(statusLabels).map(([k,v]) => `<option value="${k}" ${b.status===k?'selected':''}>${v}</option>`).join('')}
