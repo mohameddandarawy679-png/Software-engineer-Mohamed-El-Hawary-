@@ -23,8 +23,9 @@
       <div class="flex items-center gap-4">
         <a href="index.html" class="flex items-center gap-2 font-bold text-sm sm:text-base hover:text-sky-500 transition">
           <i data-lucide="arrow-right" class="w-4 h-4"></i>
-          <span data-i18n="back">العودة للموقع</span>
+          <span data-i18n="back">الرئيسية</span>
         </a>
+        <a href="projects.html" class="text-xs sm:text-sm font-semibold text-sky-500 hover:text-sky-400 transition" data-i18n="nav_projects">المشاريع</a>
         <a href="reviews.html" class="text-xs sm:text-sm font-semibold text-amber-500 hover:text-amber-400 transition" data-i18n="nav_reviews">التقييمات</a>
       </div>
       <div class="flex items-center gap-2">
@@ -41,25 +42,7 @@
     <section class="text-center space-y-3">
       <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-500 dark:text-emerald-300 border border-emerald-500/30" data-i18n="kicker">ابدأ مشروعك الآن</span>
       <h1 class="text-3xl sm:text-4xl font-extrabold grad" data-i18n="heading">احجز مشروعك مع م. محمد الهواري</h1>
-      <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-xl mx-auto" data-i18n="sub">ابعت تفاصيل فكرتك وهنتواصل معاك في أقرب وقت لتحديد التكلفة وخطة التنفيذ والوقت المتوقع.</p>
-    </section>
-
-    <section class="grid sm:grid-cols-3 gap-4 max-w-3xl mx-auto">
-      <div class="glass rounded-2xl p-4 text-center space-y-1">
-        <span class="inline-flex w-8 h-8 rounded-full bg-emerald-500/20 text-emerald-400 font-extrabold items-center justify-center text-sm">1</span>
-        <p class="font-bold text-sm" data-i18n="s1_t">احجز وابعت التفاصيل</p>
-        <p class="text-xs text-slate-500 dark:text-slate-400" data-i18n="s1_d">اختار نوع المشروع ووصف مختصر لفكرتك</p>
-      </div>
-      <div class="glass rounded-2xl p-4 text-center space-y-1">
-        <span class="inline-flex w-8 h-8 rounded-full bg-sky-500/20 text-sky-400 font-extrabold items-center justify-center text-sm">2</span>
-        <p class="font-bold text-sm" data-i18n="s2_t">مكالمة وتحديد السعر</p>
-        <p class="text-xs text-slate-500 dark:text-slate-400" data-i18n="s2_d">بنتفق على كل التفاصيل والمدة والتكلفة</p>
-      </div>
-      <div class="glass rounded-2xl p-4 text-center space-y-1">
-        <span class="inline-flex w-8 h-8 rounded-full bg-indigo-500/20 text-indigo-400 font-extrabold items-center justify-center text-sm">3</span>
-        <p class="font-bold text-sm" data-i18n="s3_t">التنفيذ والتسليم</p>
-        <p class="text-xs text-slate-500 dark:text-slate-400" data-i18n="s3_d">بننفذ المشروع ونستلم سوا بعد المراجعة</p>
-      </div>
+      <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-xl mx-auto" data-i18n="sub">ابعت بياناتك وتفاصيل مشروعك وهيتواصل معاك فريقنا في أقرب وقت لتحديد التكلفة وخطة التنفيذ.</p>
     </section>
 
     <section class="glass rounded-3xl p-6 sm:p-8 max-w-2xl mx-auto space-y-5">
@@ -67,45 +50,67 @@
       <form id="bookForm" class="space-y-4">
         <div class="grid sm:grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-bold mb-1.5" data-i18n="name_lbl">الاسم بالكامل *</label>
-            <input id="bName" required data-i18n-ph="name_ph" placeholder="مثال: أحمد علي" class="w-full px-4 py-2.5 rounded-xl text-sm border border-slate-300 dark:border-slate-700 bg-white dark:bg-obsidian" />
+            <label class="block text-xs font-bold mb-1.5" data-i18n="name_lbl">الاسم *</label>
+            <input id="bName" required data-i18n-ph="name_ph" placeholder="مثال: محمد" class="w-full px-4 py-2.5 rounded-xl text-sm border border-slate-300 dark:border-slate-700 bg-white dark:bg-obsidian" />
           </div>
           <div>
-            <label class="block text-xs font-bold mb-1.5" data-i18n="phone_lbl">رقم الهاتف / الواتساب *</label>
-            <input id="bPhone" required type="tel" dir="ltr" placeholder="+20 10..." class="w-full px-4 py-2.5 rounded-xl text-sm border border-slate-300 dark:border-slate-700 bg-white dark:bg-obsidian" />
+            <label class="block text-xs font-bold mb-1.5" data-i18n="age_lbl">السن</label>
+            <input id="bAge" type="number" min="10" max="100" data-i18n-ph="age_ph" placeholder="مثال: 20" class="w-full px-4 py-2.5 rounded-xl text-sm border border-slate-300 dark:border-slate-700 bg-white dark:bg-obsidian" />
           </div>
         </div>
         <div class="grid sm:grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-bold mb-1.5" data-i18n="email_lbl">البريد الإلكتروني (اختياري)</label>
-            <input id="bEmail" type="email" dir="ltr" placeholder="name@email.com" class="w-full px-4 py-2.5 rounded-xl text-sm border border-slate-300 dark:border-slate-700 bg-white dark:bg-obsidian" />
+            <label class="block text-xs font-bold mb-1.5" data-i18n="job_lbl">الوظيفة</label>
+            <input id="bJob" data-i18n-ph="job_ph" placeholder="مثال: ممرض / تاجر / محاسب" class="w-full px-4 py-2.5 rounded-xl text-sm border border-slate-300 dark:border-slate-700 bg-white dark:bg-obsidian" />
           </div>
+          <div>
+            <label class="block text-xs font-bold mb-1.5" data-i18n="loc_lbl">البلد والمحافظة *</label>
+            <input id="bLocation" required data-i18n-ph="loc_ph" placeholder="مثال: مصر - سوهاج" class="w-full px-4 py-2.5 rounded-xl text-sm border border-slate-300 dark:border-slate-700 bg-white dark:bg-obsidian" />
+          </div>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold mb-1.5" data-i18n="phone_lbl">رقم تواصل *</label>
+            <input id="bPhone" required type="tel" dir="ltr" placeholder="010..." class="w-full px-4 py-2.5 rounded-xl text-sm border border-slate-300 dark:border-slate-700 bg-white dark:bg-obsidian" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1.5" data-i18n="wa_lbl">رقم واتساب</label>
+            <input id="bWhatsapp" type="tel" dir="ltr" placeholder="011..." class="w-full px-4 py-2.5 rounded-xl text-sm border border-slate-300 dark:border-slate-700 bg-white dark:bg-obsidian" />
+          </div>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-bold mb-1.5" data-i18n="type_lbl">نوع المشروع *</label>
             <select id="bType" class="w-full px-4 py-2.5 rounded-xl text-sm border border-slate-300 dark:border-slate-700 bg-white dark:bg-obsidian">
               <option value="موقع تعريفي / شركة" data-i18n="t_web">موقع تعريفي / شركة</option>
               <option value="متجر إلكتروني" data-i18n="t_store">متجر إلكتروني</option>
               <option value="موقع مكتب محاماة" data-i18n="t_law">موقع مكتب محاماة</option>
+              <option value="تطبيق موبايل" data-i18n="t_app">تطبيق موبايل</option>
               <option value="منصة تعليمية" data-i18n="t_edu">منصة تعليمية</option>
               <option value="تطبيق ذكاء اصطناعي" data-i18n="t_ai">تطبيق ذكاء اصطناعي</option>
               <option value="لعبة / محاكاة" data-i18n="t_game">لعبة / محاكاة</option>
+              <option value="خدمات SEO وتصدر جوجل" data-i18n="t_seo">خدمات SEO وتصدر جوجل</option>
               <option value="أخرى" data-i18n="t_other">أخرى</option>
             </select>
           </div>
-        </div>
-        <div class="grid sm:grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-bold mb-1.5" data-i18n="budget_lbl">الميزانية التقريبية (اختياري)</label>
             <input id="bBudget" data-i18n-ph="budget_ph" placeholder="مثال: 5,000 - 10,000 جنيه" class="w-full px-4 py-2.5 rounded-xl text-sm border border-slate-300 dark:border-slate-700 bg-white dark:bg-obsidian" />
           </div>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-bold mb-1.5" data-i18n="time_lbl">المدة المطلوبة (اختياري)</label>
             <input id="bTime" data-i18n-ph="time_ph" placeholder="مثال: خلال أسبوعين" class="w-full px-4 py-2.5 rounded-xl text-sm border border-slate-300 dark:border-slate-700 bg-white dark:bg-obsidian" />
           </div>
+          <div>
+            <label class="block text-xs font-bold mb-1.5" data-i18n="email_lbl">البريد الإلكتروني (اختياري)</label>
+            <input id="bEmail" type="email" dir="ltr" placeholder="name@email.com" class="w-full px-4 py-2.5 rounded-xl text-sm border border-slate-300 dark:border-slate-700 bg-white dark:bg-obsidian" />
+          </div>
         </div>
         <div>
           <label class="block text-xs font-bold mb-1.5" data-i18n="details_lbl">تفاصيل المشروع أو الفكرة *</label>
-          <textarea id="bDetails" rows="4" required data-i18n-ph="details_ph" placeholder="اشرح لنا فكرة مشروعك وأهم الصفحات أو المزايا اللي محتاجها..." class="w-full px-4 py-2.5 rounded-xl text-sm border border-slate-300 dark:border-slate-700 bg-white dark:bg-obsidian"></textarea>
+          <textarea id="bDetails" rows="4" required data-i18n-ph="details_ph" placeholder="اشرح لنا فكرة مشروعك وأهم الصفحات أو المزايا المطلوبة..." class="w-full px-4 py-2.5 rounded-xl text-sm border border-slate-300 dark:border-slate-700 bg-white dark:bg-obsidian"></textarea>
         </div>
         <div class="flex flex-wrap items-center gap-3 pt-1">
           <button type="submit" id="submitBtn" class="px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold text-sm transition" data-i18n="submit">إرسال طلب الحجز</button>
@@ -117,12 +122,15 @@
         <p id="formMsg" class="text-xs font-semibold"></p>
       </form>
 
-      <div id="successBox" class="hidden rounded-2xl bg-emerald-500/10 border border-emerald-500/30 p-4 space-y-3">
-        <p class="font-bold text-emerald-400 text-sm" data-i18n="ok_title">تم استلام طلب حجز مشروعك بنجاح!</p>
-        <p class="text-xs text-slate-600 dark:text-slate-300" data-i18n="ok_desc">هنتواصل معاك قريب جداً. وتقدر كمان تبعت نفس التفاصيل مباشرة على واتساب لرد أسرع.</p>
-        <a id="waFollowBtn" href="https://wa.me/201098920188" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold text-xs">
+      <div id="successBox" class="hidden rounded-2xl bg-emerald-500/10 border border-emerald-500/35 p-5 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <p class="font-extrabold text-emerald-400 text-base" data-i18n="ok_title">تم تسجيل طلب حجز مشروعك بنجاح!</p>
+          <span id="refBadge" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-xs font-mono font-bold" dir="ltr"></span>
+        </div>
+        <p id="summaryText" class="text-xs text-slate-700 dark:text-slate-200 whitespace-pre-line leading-relaxed bg-white/60 dark:bg-obsidian/60 rounded-xl p-3 border border-emerald-500/20"></p>
+        <a id="waFollowBtn" href="https://wa.me/201098920188" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold text-sm">
           <i data-lucide="message-circle" class="w-4 h-4"></i>
-          <span data-i18n="ok_wa">إرسال نسخة على واتساب</span>
+          <span data-i18n="ok_wa">إرسال رسالة الحجز على واتساب</span>
         </a>
       </div>
     </section>
@@ -131,65 +139,58 @@
   <script>
     const SUPABASE_URL = 'https://mlvkwkqcuktodbaaocor.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_wEJuLvWK47sPSyewRd3lPw_Lu2Jji--';
-    const sb = (SUPABASE_ANON_KEY !== 'YOUR_SUPABASE_ANON_KEY' && window.supabase)
-      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
-      : null;
+    const sb = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
 
     const T = {
       ar: {
-        title:'احجز مشروعك | م. محمد الهواري',
-        back:'العودة للموقع', nav_reviews:'التقييمات',
+        title:'احجز مشروعك | م. محمد الهواري', back:'الرئيسية', nav_projects:'المشاريع', nav_reviews:'التقييمات',
         kicker:'ابدأ مشروعك الآن', heading:'احجز مشروعك مع م. محمد الهواري',
-        sub:'ابعت تفاصيل فكرتك وهنتواصل معاك في أقرب وقت لتحديد التكلفة وخطة التنفيذ والوقت المتوقع.',
-        s1_t:'احجز وابعت التفاصيل', s1_d:'اختار نوع المشروع ووصف مختصر لفكرتك',
-        s2_t:'مكالمة وتحديد السعر', s2_d:'بنتفق على كل التفاصيل والمدة والتكلفة',
-        s3_t:'التنفيذ والتسليم', s3_d:'بننفذ المشروع ونستلم سوا بعد المراجعة',
+        sub:'ابعت بياناتك وتفاصيل مشروعك وهيتواصل معاك فريقنا في أقرب وقت لتحديد التكلفة وخطة التنفيذ.',
         form_title:'بيانات طلب المشروع',
-        name_lbl:'الاسم بالكامل *', name_ph:'مثال: أحمد علي',
-        phone_lbl:'رقم الهاتف / الواتساب *',
-        email_lbl:'البريد الإلكتروني (اختياري)',
+        name_lbl:'الاسم *', name_ph:'مثال: محمد',
+        age_lbl:'السن', age_ph:'مثال: 20',
+        job_lbl:'الوظيفة', job_ph:'مثال: ممرض / تاجر / محاسب',
+        loc_lbl:'البلد والمحافظة *', loc_ph:'مثال: مصر - سوهاج',
+        phone_lbl:'رقم تواصل *', wa_lbl:'رقم واتساب',
         type_lbl:'نوع المشروع *',
-        t_web:'موقع تعريفي / شركة', t_store:'متجر إلكتروني', t_law:'موقع مكتب محاماة',
-        t_edu:'منصة تعليمية', t_ai:'تطبيق ذكاء اصطناعي', t_game:'لعبة / محاكاة', t_other:'أخرى',
+        t_web:'موقع تعريفي / شركة', t_store:'متجر إلكتروني', t_law:'موقع مكتب محاماة', t_app:'تطبيق موبايل',
+        t_edu:'منصة تعليمية', t_ai:'تطبيق ذكاء اصطناعي', t_game:'لعبة / محاكاة', t_seo:'خدمات SEO وتصدر جوجل', t_other:'أخرى',
         budget_lbl:'الميزانية التقريبية (اختياري)', budget_ph:'مثال: 5,000 - 10,000 جنيه',
         time_lbl:'المدة المطلوبة (اختياري)', time_ph:'مثال: خلال أسبوعين',
-        details_lbl:'تفاصيل المشروع أو الفكرة *', details_ph:'اشرح لنا فكرة مشروعك وأهم الصفحات أو المزايا اللي محتاجها...',
+        email_lbl:'البريد الإلكتروني (اختياري)',
+        details_lbl:'تفاصيل المشروع أو الفكرة *', details_ph:'اشرح لنا فكرة مشروعك وأهم الصفحات أو المزايا المطلوبة...',
         submit:'إرسال طلب الحجز', wa_direct:'تواصل واتساب مباشر',
-        ok_title:'تم استلام طلب حجز مشروعك بنجاح!',
-        ok_desc:'هنتواصل معاك قريب جداً. وتقدر كمان تبعت نفس التفاصيل مباشرة على واتساب لرد أسرع.',
-        ok_wa:'إرسال نسخة على واتساب',
-        sending:'جاري إرسال طلبك...',
-        need_key:'ملاحظة: أضف مفتاح SUPABASE_ANON_KEY لتفعيل حفظ الطلبات أونلاين — يمكنك حالياً إرسال الطلب مباشرة على واتساب.'
+        ok_title:'تم تسجيل طلب حجز مشروعك بنجاح!',
+        ok_wa:'إرسال رسالة الحجز على واتساب',
+        sending:'جاري تسجيل طلبك...',
+        db_warn:'تم تجهيز رسالة الحجز الاحترافية بالأسفل — اضغط لإرسالها على واتساب (ملاحظة قاعدة البيانات: '
       },
       en: {
-        title:'Book a Project | Eng. Mohamed El-Hawary',
-        back:'Back to Portfolio', nav_reviews:'Reviews',
+        title:'Book a Project | Eng. Mohamed El-Hawary', back:'Home', nav_projects:'Projects', nav_reviews:'Reviews',
         kicker:'Start Your Project', heading:'Book Your Project with Eng. Mohamed El-Hawary',
-        sub:'Send your idea details and I will reach out shortly to discuss scope, timeline, and pricing.',
-        s1_t:'Submit Details', s1_d:'Choose your project type and describe your idea',
-        s2_t:'Scope & Quote', s2_d:'We align on features, timeline, and cost',
-        s3_t:'Build & Launch', s3_d:'We develop, review together, and go live',
+        sub:'Send your details and project scope and our team will reach out shortly with timeline and pricing.',
         form_title:'Project Request Details',
-        name_lbl:'Full Name *', name_ph:'e.g. Ahmed Ali',
-        phone_lbl:'Phone / WhatsApp *',
-        email_lbl:'Email Address (Optional)',
+        name_lbl:'Full Name *', name_ph:'e.g. Mohamed',
+        age_lbl:'Age', age_ph:'e.g. 20',
+        job_lbl:'Occupation', job_ph:'e.g. Nurse / Merchant / Accountant',
+        loc_lbl:'Country & Governorate *', loc_ph:'e.g. Egypt - Sohag',
+        phone_lbl:'Phone Number *', wa_lbl:'WhatsApp Number',
         type_lbl:'Project Type *',
-        t_web:'Business / Portfolio Website', t_store:'E-Commerce Store', t_law:'Law Firm Website',
-        t_edu:'Educational Platform', t_ai:'AI Web Application', t_game:'Game / Simulator', t_other:'Other',
+        t_web:'Business / Portfolio Website', t_store:'E-Commerce Store', t_law:'Law Firm Website', t_app:'Mobile App',
+        t_edu:'Educational Platform', t_ai:'AI Web Application', t_game:'Game / Simulator', t_seo:'SEO & Google Ranking', t_other:'Other',
         budget_lbl:'Estimated Budget (Optional)', budget_ph:'e.g. $500 - $1,500',
         time_lbl:'Target Timeline (Optional)', time_ph:'e.g. Within 2 weeks',
-        details_lbl:'Project Details *', details_ph:'Tell me about your project idea and key features needed...',
+        email_lbl:'Email Address (Optional)',
+        details_lbl:'Project Details *', details_ph:'Tell us about your idea and key features needed...',
         submit:'Submit Booking Request', wa_direct:'Direct WhatsApp',
-        ok_title:'Your booking request has been received!',
-        ok_desc:'I will get back to you soon. You can also send a copy directly on WhatsApp for a faster reply.',
-        ok_wa:'Send Copy on WhatsApp',
+        ok_title:'Your booking request has been registered!',
+        ok_wa:'Send Booking Message on WhatsApp',
         sending:'Submitting request...',
-        need_key:'Note: Add SUPABASE_ANON_KEY to save requests online — for now you can send it straight via WhatsApp.'
+        db_warn:'Your formatted booking message is ready below — tap to send on WhatsApp (DB note: '
       }
     };
 
     let lang = 'ar';
-
     function applyLang() {
       const h = document.documentElement;
       h.lang = lang; h.dir = lang === 'ar' ? 'rtl' : 'ltr';
@@ -200,25 +201,37 @@
       if (window.lucide) lucide.createIcons();
     }
 
-    function buildWaLink(row) {
-      const lines = [
-        `حجز مشروع جديد من الموقع:`,
-        `الاسم: ${row.name}`,
-        `الهاتف: ${row.phone}`,
-        row.email ? `الإيميل: ${row.email}` : '',
-        `نوع المشروع: ${row.project_type}`,
-        row.budget ? `الميزانية: ${row.budget}` : '',
-        row.timeline ? `المدة المطلوبة: ${row.timeline}` : '',
-        `التفاصيل: ${row.details}`
-      ].filter(Boolean).join('\n');
-      return `https://wa.me/201098920188?text=${encodeURIComponent(lines)}`;
+    function formatProfessionalMessage(row, ref) {
+      return [
+        `السلام عليكم م. محمد الهواري،`,
+        `طلب حجز مشروع جديد عبر الموقع (${ref}):`,
+        ``,
+        `• الاسم: ${row.name}`,
+        row.age ? `• السن: ${row.age}` : '',
+        row.job ? `• الوظيفة: ${row.job}` : '',
+        row.location ? `• البلد والمحافظة: ${row.location}` : '',
+        `• رقم تواصل: ${row.phone}`,
+        row.whatsapp ? `• رقم واتساب: ${row.whatsapp}` : '',
+        row.email ? `• البريد الإلكتروني: ${row.email}` : '',
+        `• نوع المشروع: ${row.project_type}`,
+        row.budget ? `• الميزانية التقريبية: ${row.budget}` : '',
+        row.timeline ? `• المدة المطلوبة: ${row.timeline}` : '',
+        `• تفاصيل المشروع: ${row.details}`,
+        ``,
+        `في انتظار تواصلك لتأكيد التفاصيل. شكراً لك!`
+      ].filter((line, idx, arr) => line !== '' || (idx > 0 && arr[idx - 1] !== '')).join('\n');
     }
 
     document.getElementById('bookForm').onsubmit = async (e) => {
       e.preventDefault();
+      const ref = '#MH-' + Math.floor(1000 + Math.random() * 9000);
       const row = {
         name: document.getElementById('bName').value.trim(),
+        age: document.getElementById('bAge').value.trim(),
+        job: document.getElementById('bJob').value.trim(),
+        location: document.getElementById('bLocation').value.trim(),
         phone: document.getElementById('bPhone').value.trim(),
+        whatsapp: document.getElementById('bWhatsapp').value.trim(),
         email: document.getElementById('bEmail').value.trim(),
         project_type: document.getElementById('bType').value,
         budget: document.getElementById('bBudget').value.trim(),
@@ -226,39 +239,51 @@
         details: document.getElementById('bDetails').value.trim(),
         status: 'new'
       };
+
+      const proMsg = formatProfessionalMessage(row, ref);
       const msg = document.getElementById('formMsg');
       const box = document.getElementById('successBox');
-      const waBtn = document.getElementById('waFollowBtn');
       const btn = document.getElementById('submitBtn');
-      waBtn.href = buildWaLink(row);
+      document.getElementById('refBadge').textContent = ref;
+      document.getElementById('summaryText').textContent = proMsg;
+      document.getElementById('waFollowBtn').href = `https://wa.me/201098920188?text=${encodeURIComponent(proMsg)}`;
 
-      if (!sb) {
-        msg.className = 'text-xs font-semibold text-amber-400';
-        msg.textContent = T[lang].need_key;
-        box.classList.remove('hidden');
-        return;
+      if (sb) {
+        btn.disabled = true;
+        msg.className = 'text-xs font-semibold text-sky-400';
+        msg.textContent = T[lang].sending;
+
+        let { error } = await sb.from('bookings').insert(row);
+        if (error && /column .* does not exist|schema cache/i.test(error.message)) {
+          const fallbackRow = {
+            name: row.name,
+            phone: row.phone,
+            email: row.email,
+            project_type: row.project_type,
+            budget: row.budget,
+            timeline: row.timeline,
+            details: proMsg,
+            status: 'new'
+          };
+          const res2 = await sb.from('bookings').insert(fallbackRow);
+          error = res2.error;
+        }
+        btn.disabled = false;
+
+        if (error) {
+          msg.className = 'text-xs font-semibold text-amber-400';
+          msg.textContent = T[lang].db_warn + error.message + ')';
+        } else {
+          msg.textContent = '';
+          e.target.reset();
+        }
       }
-
-      btn.disabled = true;
-      msg.className = 'text-xs font-semibold text-sky-400';
-      msg.textContent = T[lang].sending;
-
-      const { error } = await sb.from('bookings').insert(row);
-      btn.disabled = false;
-      if (error) {
-        msg.className = 'text-xs font-semibold text-rose-400';
-        msg.textContent = error.message;
-        return;
-      }
-      msg.textContent = '';
-      e.target.reset();
       box.classList.remove('hidden');
       box.scrollIntoView({ behavior: 'smooth', block: 'center' });
     };
 
     document.getElementById('langBtn').onclick = () => { lang = lang === 'ar' ? 'en' : 'ar'; applyLang(); };
     document.getElementById('themeBtn').onclick = () => document.documentElement.classList.toggle('dark');
-
     applyLang();
   </script>
 </body>
