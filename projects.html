@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>المشاريع | م. محمد الهواري</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <script>tailwind.config={darkMode:'class',theme:{extend:{colors:{obsidian:'#090d16',surface:'#0f1624'}}}};</script>
+  <style>
+    html[lang="ar"] body{font-family:'Cairo',system-ui,sans-serif}
+    html[lang="en"] body{font-family:'Inter',system-ui,sans-serif}
+    .glass{background:rgba(255,255,255,.88);backdrop-filter:blur(12px);border:1px solid rgba(15,23,42,.1)}
+    .dark .glass{background:rgba(15,22,36,.78);border:1px solid rgba(148,163,184,.16)}
+    .grad{background:linear-gradient(135deg,#38bdf8,#6366f1,#10b981);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-obsidian dark:text-slate-100 min-h-screen antialiased">
+  <header class="sticky top-0 z-40 border-b border-slate-200 dark:border-slate-800 bg-white/85 dark:bg-obsidian/85 backdrop-blur-lg">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-4">
+        <a href="index.html" class="flex items-center gap-2 font-bold text-sm sm:text-base hover:text-sky-500 transition">
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          <span data-i18n="back">الرئيسية</span>
+        </a>
+        <a href="reviews.html" class="text-xs sm:text-sm font-semibold text-amber-500 hover:text-amber-400 transition" data-i18n="nav_reviews">التقييمات</a>
+        <a href="book.html" class="text-xs sm:text-sm font-semibold text-emerald-500 hover:text-emerald-400 transition" data-i18n="nav_book">احجز مشروعك</a>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="langBtn" class="px-3 py-1.5 rounded-lg text-xs font-bold border border-slate-300 dark:border-slate-700 hover:border-sky-500">EN</button>
+        <button id="themeBtn" aria-label="Theme" class="p-2 rounded-lg border border-slate-300 dark:border-slate-700 hover:border-sky-500">
+          <i data-lucide="sun" class="w-4 h-4 text-amber-400 hidden dark:block"></i>
+          <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 py-10 space-y-8">
+    <section class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <div class="space-y-2">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-sky-500/15 text-sky-500 dark:text-sky-300 border border-sky-500/30" data-i18n="work_kicker">معرض الأعمال</span>
+        <h1 class="text-3xl sm:text-4xl font-extrabold grad" data-i18n="work_title">مشاريعي المنشورة (9)</h1>
+      </div>
+      <div class="flex flex-wrap gap-2" id="filters"></div>
+    </section>
+
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <input id="search" type="text" data-i18n-ph="search_ph" placeholder="ابحث عن مشروع..." class="w-full sm:w-80 px-4 py-2.5 rounded-xl text-sm border border-slate-300 dark:border-slate-700 bg-white dark:bg-surface" />
+      <a href="book.html" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold text-sm" data-i18n="cta_book">اطلب مشروعك الآن</a>
+    </div>
+
+    <div id="grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  </main>
+
+  <script>
+    const SUPABASE_URL = 'https://mlvkwkqcuktodbaaocor.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_wEJuLvWK47sPSyewRd3lPw_Lu2Jji--';
+
+    const PROJECTS = [
+      {cat:'web',img:'radwan-abouhelb-law.jpg',url:'https://radwan-abouhelb-law.vercel.app/',t:{ar:'موقع المحامي رضوان أبوهلب',en:'Radwan Abouhelb Law Website'},d:{ar:'موقع تعريفي لمكتب المحامي رضوان أبوهلب منشور على Vercel.',en:'Live website for Lawyer Radwan Abouhelb hosted on Vercel.'}},
+      {cat:'web',img:'saeed-daghim-lawyer.jpg',url:'https://saeed-daghim-lawyer-pearl.vercel.app/',t:{ar:'موقع المحامي سعيد دغيم',en:'Saeed Daghim Law Website'},d:{ar:'موقع تعريفي لمكتب المحامي سعيد دغيم منشور على Vercel.',en:'Live website for Lawyer Saeed Daghim hosted on Vercel.'}},
+      {cat:'web',img:'learn-kids.jpg',url:'https://learn-kids.vercel.app/',t:{ar:'منصة تعليم الأطفال (Learn Kids)',en:'Learn Kids Platform'},d:{ar:'موقع تعليمي تفاعلي للأطفال منشور على Vercel.',en:'Live interactive educational platform for kids on Vercel.'}},
+      {cat:'web',img:'alsaidi-store.jpg',url:'https://alsaidi-store.vercel.app/',t:{ar:'متجر الصعيدي (Alsaidi Store)',en:'Alsaidi Store'},d:{ar:'متجر إلكتروني منشور ومباشر على Vercel.',en:'Live e-commerce storefront hosted on Vercel.'}},
+      {cat:'ai',img:'saeidy-ai-v2.jpg',url:'https://saeidy-ai-v2.vercel.app/',t:{ar:'الصعيدي للذكاء الاصطناعي (Saeidy AI v2)',en:'Saeidy AI v2'},d:{ar:'تطبيق ذكاء اصطناعي منشور على Vercel.',en:'Live AI web application hosted on Vercel.'}},
+      {cat:'web',img:'alsaidi-store-ready.jpg',url:'https://alsaidi-store-ready.vercel.app/',t:{ar:'متجر الصعيدي الجاهز (Store Ready)',en:'Alsaidi Store Ready'},d:{ar:'نسخة متجر إلكتروني جاهزة للإطلاق على Vercel.',en:'Ready-to-launch e-commerce store hosted on Vercel.'}},
+      {cat:'web',img:'feraoun-tech.jpg',url:'https://feraoun-tech.vercel.app/',t:{ar:'فرعون تك (Feraoun Tech)',en:'Feraoun Tech'},d:{ar:'موقع تقني منشور ومباشر على Vercel.',en:'Live technology website hosted on Vercel.'}},
+      {cat:'web',img:'makanak-pro.jpg',url:'https://mohameddandarawy679-png.github.io/makanak-pro/',t:{ar:'مطعم مكانك (Makanak Pro)',en:'Makanak Restaurant (Makanak Pro)'},d:{ar:'موقع مطعم أكل بيتي ومشويات مصرية مع سلة وطلب مباشر، منشور على GitHub Pages.',en:'Live Egyptian restaurant & food ordering website hosted on GitHub Pages.'}},
+      {cat:'web',img:'lumina-store.jpg',url:'https://lumina-store-nine.vercel.app/',t:{ar:'متجر لومينا (Lumina Store)',en:'Lumina Store'},d:{ar:'متجر إلكتروني منشور ومباشر على Vercel.',en:'Live e-commerce storefront hosted on Vercel.'}}
+    ];
+
+    const T = {
+      ar: { back:'الرئيسية', nav_reviews:'التقييمات', nav_book:'احجز مشروعك', work_kicker:'معرض الأعمال', work_title:'مشاريعي المنشورة (9)', search_ph:'ابحث عن مشروع...', cta_book:'اطلب مشروعك الآن', all:'الكل', web:'مواقع ومتاجر', ai:'ذكاء اصطناعي', game:'ألعاب', visit:'زيارة الموقع', title:'المشاريع | م. محمد الهواري' },
+      en: { back:'Home', nav_reviews:'Reviews', nav_book:'Book Project', work_kicker:'Portfolio', work_title:'Live Projects (9)', search_ph:'Search projects...', cta_book:'Book Your Project', all:'All', web:'Websites & Stores', ai:'AI', game:'Games', visit:'Live Site', title:'Projects | Eng. Mohamed El-Hawary' }
+    };
+
+    let lang = 'ar', cat = 'all', q = '';
+
+    function render() {
+      const h = document.documentElement;
+      h.lang = lang; h.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      document.title = T[lang].title;
+      document.getElementById('langBtn').textContent = lang === 'ar' ? 'EN' : 'عربي';
+      document.querySelectorAll('[data-i18n]').forEach(e => e.textContent = T[lang][e.dataset.i18n]);
+      document.querySelectorAll('[data-i18n-ph]').forEach(e => e.placeholder = T[lang][e.dataset.i18nPh]);
+      document.getElementById('filters').innerHTML = ['all','web','ai','game'].map(k =>
+        `<button onclick="cat='${k}';render()" class="px-3.5 py-1.5 rounded-xl text-xs font-bold border ${cat===k?'bg-sky-500 text-white border-sky-500':'border-slate-300 dark:border-slate-700'}">${T[lang][k]}</button>`
+      ).join('');
+      const list = PROJECTS.filter(p => (cat==='all'||p.cat===cat) && (!q || (p.t.ar+p.t.en+p.d.ar+p.d.en).toLowerCase().includes(q)));
+      document.getElementById('grid').innerHTML = list.map(p => `
+        <article class="glass rounded-2xl overflow-hidden flex flex-col">
+          <div class="relative aspect-[4/3] bg-gradient-to-br from-slate-900 to-indigo-950 flex items-center justify-center p-4">
+            ${(p.media_type==='video'||/\.(mp4|webm|mov)(\?|$)/i.test(p.img||''))
+              ? `<video src="${p.img}" controls playsinline preload="metadata" class="w-full h-full object-contain bg-black absolute inset-0"></video>`
+              : `<img src="${p.img}" alt="${p.t[lang]}" class="w-full h-full object-cover object-top absolute inset-0" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
+                 <div class="hidden text-center space-y-1 z-0"><p class="text-white font-bold text-sm">${p.t[lang]}</p><p class="text-amber-300 text-[11px] font-mono" dir="ltr">${p.img}</p></div>`
+            }
+            ${p.url ? `<span class="absolute bottom-3 end-3 px-2 py-0.5 rounded bg-emerald-500 text-slate-950 text-[10px] font-bold pointer-events-none">LIVE</span>` : ''}
+          </div>
+          <div class="p-5 flex-1 flex flex-col gap-2">
+            <h3 class="font-bold text-lg">${p.t[lang]}</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 flex-1">${p.d[lang]}</p>
+            ${p.url ? `<a href="${p.url}" target="_blank" rel="noopener noreferrer" class="mt-2 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-600 text-white text-center text-sm font-bold">${T[lang].visit}</a>` : ''}
+          </div>
+        </article>`).join('');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    document.getElementById('langBtn').onclick = () => { lang = lang === 'ar' ? 'en' : 'ar'; render(); };
+    document.getElementById('themeBtn').onclick = () => document.documentElement.classList.toggle('dark');
+    document.getElementById('search').oninput = e => { q = e.target.value.trim().toLowerCase(); render(); };
+
+    (async () => {
+      if (SUPABASE_URL.startsWith('http') && window.supabase) {
+        try {
+          const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+          const { data } = await sb.from('projects').select('*').order('sort_order', { ascending: true }).order('created_at', { ascending: false });
+          if (data && data.length) {
+            PROJECTS.length = 0;
+            data.forEach(p => PROJECTS.push({ cat: p.cat, img: p.img, media_type: p.media_type || 'image', url: p.url, t: { ar: p.title_ar, en: p.title_en }, d: { ar: p.desc_ar, en: p.desc_en } }));
+            T.ar.work_title = `مشاريعي المنشورة (${PROJECTS.length})`;
+            T.en.work_title = `Live Projects (${PROJECTS.length})`;
+            render();
+          }
+        } catch (err) {}
+      }
+    })();
+
+    render();
+  </script>
+</body>
+</html>
